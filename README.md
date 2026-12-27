@@ -2,6 +2,12 @@
 
 A tabletop street light that sets its own brightness from the surrounding light. An STM32F103C8T6 "Blue Pill" reads an LDR, fades three LEDs with PWM and shows the mode on an OLED. Built for CSE331L by Group 8.
 
+## Demo
+
+[![Demo: the lamps change from DAY to AFTERNOON to NIGHT as the light falls](project_demo/demo_preview.gif)](project_demo/demo_video.mp4)
+
+Click the preview to open the [full video](project_demo/demo_video.mp4) (11 seconds, no sound).
+
 | DAY | AFTERNOON | NIGHT |
 |---|---|---|
 | ![DAY mode, lamps off](project_demo/day.jpg) | ![AFTERNOON mode, lamps dim](project_demo/afternoon.jpg) | ![NIGHT mode, lamps bright](project_demo/image.png) |
@@ -50,6 +56,6 @@ While debugging, add `g_dbg` to Live Expressions to watch the light level, mode 
 
 - `SmartStreetLight_HAL/`: STM32CubeIDE project (HAL, C). See its [README](SmartStreetLight_HAL/README.md) for the peripheral settings.
 - `pin_diagram/`: circuit image and a pin diagram page (`index.html`)
-- `project_demo/`: photos of the working project
+- `project_demo/`: photos and video of the working project
 
 `SmartStreetLight_HAL/Drivers/` contains the ST HAL and Arm CMSIS files, which keep their own licences.
