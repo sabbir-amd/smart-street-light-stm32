@@ -4,9 +4,9 @@ A tabletop street light that sets its own brightness from the surrounding light.
 
 ## Demo
 
-[![Demo: the lamps change from DAY to AFTERNOON to NIGHT as the light falls](project_demo/demo_preview.gif)](project_demo/demo_video.mp4)
+[![Demo: the lamps change from DAY to AFTERNOON to NIGHT as the light falls](project_demo/demo_preview.webp)](project_demo/demo_video.mp4)
 
-Click the preview to open the [full video](project_demo/demo_video.mp4) (11 seconds, no sound).
+Click the preview to open the [full video](project_demo/demo_video.mp4) (1080p, 11 seconds, no sound).
 
 | DAY | AFTERNOON | NIGHT |
 |---|---|---|
