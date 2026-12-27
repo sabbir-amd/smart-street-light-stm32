@@ -1,0 +1,11 @@
+# STM32CubeIDE build output and per-machine settings
+Debug/
+Release/
+.metadata/
+language.settings.xml
+
+# Office lock files, OS files
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

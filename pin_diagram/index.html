@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart street light pin diagram</title>
+<meta name="claude:search" content="Wiring and pin diagram for an STM32 Blue Pill smart street light that reads an LDR, drives three PWM LEDs and shows Day, Afternoon or Night on a 0.96 inch I2C OLED display. Engineering datasheet style schematic with pin tables, brightness modes and wiring checks. Also called a circuit diagram, pinout or schematic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mute:light-dark(#5a6070,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--rule:light-dark(#d5dbec,#262e48);--acc:light-dark(#1240e0,#7d9bff);--pwr:light-dark(#c0261c,#ff7a6e);--v33:light-dark(#b85c00,#ffb257);--off:light-dark(#9aa1b2,#5d667e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+header{background:#1240e0;color:#fff;padding:22px 16px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,46px)}
+header p{margin:8px 0 0;max-width:70ch;opacity:.9}
+main{padding:24px 16px 48px}
+figure{margin:0;background:var(--zone);border-radius:6px;padding:16px}
+svg{display:block;width:100%;height:auto;color:var(--ink);fill:currentColor;font:12px Inter,sans-serif}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;margin-top:28px}
+h2{font-size:24px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td b{font-family:"Space Grotesk",sans-serif}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.mode b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.mode b small{display:block;font-family:inherit;font-size:12px;font-weight:400;color:var(--mute)}
+.bar{height:26px;border-radius:4px;background:var(--zone);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.bar span{position:relative;padding-left:8px;font-size:13px;line-height:26px;font-weight:600}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div>
+<h1>Smart street light: LDR + OLED display</h1>
+<p>Final setup, 27 December 2026. STM32F103C8T6 Blue Pill. The LDR sets the brightness of three LEDs, and the I2C OLED shows Day, Afternoon or Night.</p>
+</div></header>
+<main>
+<figure>
+<svg viewBox="0 0 1000 700" role="img" aria-label="Circuit following the hand-drawn sketch. Left pins from top: PA0 to the LDR and 10 kilohm junction, PA6, PA7 and PB0 to LED1, LED2 and LED3, 3.3 to the LDR, GND to the 10 kilohm resistor, GND to the LEDs. Right pins from top: 3.3, GND, PB7 and PB6 to OLED 3.3, GND, SDA and SCL.">
+<path d="M430 360 H90 V25 H350 V45" fill="none" stroke="var(--v33)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M350 85 V125" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M350 110 H430" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="350" cy="110" r="4.5" fill="currentColor"/>
+<path d="M350 165 V182 a8 8 0 0 1 0 16 V227 a8 8 0 0 1 0 16 V272 a8 8 0 0 1 0 16 V352 a8 8 0 0 1 0 16 V400 H430" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="339" y="45" width="22" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<text x="328" y="70" text-anchor="end" font-size="14">LDR</text>
+<rect x="339" y="125" width="22" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<text x="328" y="150" text-anchor="end" font-size="14">10 kΩ</text>
+<path d="M430 190 H270 V227 a8 8 0 0 1 0 16 V272 a8 8 0 0 1 0 16 V352 a8 8 0 0 1 0 16 V545 H700" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M718 545 H860" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M700 535 V555 L718 545 Z M718 535 V555" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<path d="M709 532 l8 -8 m-5 0 h5 v5 M719 532 l8 -8 m-5 0 h5 v5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="690" y="537" text-anchor="end" font-size="14">LED1</text>
+<path d="M430 235 H210 V272 a8 8 0 0 1 0 16 V352 a8 8 0 0 1 0 16 V595 H700" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M718 595 H860" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M700 585 V605 L718 595 Z M718 585 V605" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<path d="M709 582 l8 -8 m-5 0 h5 v5 M719 582 l8 -8 m-5 0 h5 v5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="690" y="587" text-anchor="end" font-size="14">LED2</text>
+<path d="M430 280 H150 V352 a8 8 0 0 1 0 16 V645 H700" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M718 645 H860" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M700 635 V655 L718 645 Z M718 635 V655" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<path d="M709 632 l8 -8 m-5 0 h5 v5 M719 632 l8 -8 m-5 0 h5 v5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="690" y="637" text-anchor="end" font-size="14">LED3</text>
+<path d="M860 645 V500 H390 V440 H430" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="860" cy="545" r="4.5" fill="currentColor"/>
+<circle cx="860" cy="595" r="4.5" fill="currentColor"/>
+<path d="M650 110 H840 V330" fill="none" stroke="var(--v33)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M650 160 H790 V330" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M650 230 H782 a8 8 0 0 1 16 0 H832 a8 8 0 0 1 16 0 H940 V330" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M650 280 H782 a8 8 0 0 1 16 0 H832 a8 8 0 0 1 16 0 H890 V330" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="765" y="330" width="200" height="140" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<text x="790" y="348" text-anchor="middle" font-size="12">GND</text>
+<text x="840" y="348" text-anchor="middle" font-size="12">3.3</text>
+<text x="890" y="348" text-anchor="middle" font-size="12">SCL</text>
+<text x="940" y="348" text-anchor="middle" font-size="12">SDA</text>
+<text x="865" y="405" text-anchor="middle" font-size="15" font-weight="600">0.96" OLED</text>
+<text x="865" y="427" text-anchor="middle" font-size="13">SSD1306, 0x3C</text>
+<rect x="430" y="60" width="220" height="410" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/>
+<text x="540" y="325" text-anchor="middle" font-size="16" font-weight="600">STM32F103C8T6</text>
+<text x="540" y="346" text-anchor="middle" font-size="14">Blue Pill</text>
+<text x="440" y="115" text-anchor="start" font-size="14">PA0</text>
+<text x="440" y="195" text-anchor="start" font-size="14">PA6</text>
+<text x="440" y="240" text-anchor="start" font-size="14">PA7</text>
+<text x="440" y="285" text-anchor="start" font-size="14">PB0</text>
+<text x="440" y="365" text-anchor="start" font-size="14">3.3</text>
+<text x="440" y="405" text-anchor="start" font-size="14">GND</text>
+<text x="440" y="445" text-anchor="start" font-size="14">GND</text>
+<text x="640" y="115" text-anchor="end" font-size="14">3.3</text>
+<text x="640" y="165" text-anchor="end" font-size="14">GND</text>
+<text x="640" y="235" text-anchor="end" font-size="14">PB7</text>
+<text x="640" y="285" text-anchor="end" font-size="14">PB6</text>
+</svg>
+<figcaption>Pins are in the same order as the final hand-drawn sketch. A small arch means two wires cross without touching; a dot means they are joined.</figcaption>
+</figure>
+
+<div class="grid">
+<section>
+<h2>Pin connections</h2>
+<table class="stack">
+<thead><tr><th>Part pin</th><th>Blue Pill pin</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>OLED GND</b></td><td>GND</td><td>display ground</td></tr>
+<tr><td><b>OLED VCC</b></td><td>3V3</td><td>display power</td></tr>
+<tr><td><b>OLED SCL</b></td><td>PB6</td><td>I2C1 clock</td></tr>
+<tr><td><b>OLED SDA</b></td><td>PB7</td><td>I2C1 data</td></tr>
+<tr><td><b>LDR / 10 kΩ junction</b></td><td>PA0</td><td>LDR to 3V3, 10 kΩ to GND</td></tr>
+<tr><td><b>LED1</b></td><td>PA6</td><td>TIM3 CH1 PWM, other leg to GND</td></tr>
+<tr><td><b>LED2</b></td><td>PA7</td><td>TIM3 CH2 PWM, other leg to GND</td></tr>
+<tr><td><b>LED3</b></td><td>PB0</td><td>TIM3 CH3 PWM, other leg to GND</td></tr>
+<tr><td><b>ST-Link</b></td><td>SWDIO, SWCLK, GND, 3.3V</td><td>for flashing and live debugging</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>What the display and lamps do</h2>
+<div class="modes">
+<div class="mode"><b>Day <small>(LDR &gt; 1000)</small></b><div class="bar"><i style="width:0%"></i><span>lamps off</span></div></div>
+<div class="mode"><b>Afternoon <small>(200 – 1000)</small></b><div class="bar"><i style="width:35%"></i><span>10 → 40 %, dimmer light = brighter lamps</span></div></div>
+<div class="mode"><b>Night <small>(&lt; 200)</small></b><div class="bar"><i style="width:100%"></i><span>40 → 100 %, darker = brighter</span></div></div>
+</div>
+<p style="color:var(--mute);font-size:14px">The OLED shows the mode, the ambient light % and the lamp %. The brightness changes smoothly with the light level, and there is a small dead band (hysteresis) between modes so the display doesn't flicker at the edges. An LDR only measures brightness, not the time of day: "Afternoon" means medium light.</p>
+
+<h2 style="margin-top:24px">Thresholds (calibrated in the lab)</h2>
+<table class="stack">
+<thead><tr><th>Mode</th><th>LDR reading (0–4095)</th><th>Lamps</th><th>Measured example</th></tr></thead>
+<tbody>
+<tr><td><b>Day</b></td><td>above 1000</td><td>off</td><td>phone flashlight ≈ 1775</td></tr>
+<tr><td><b>Afternoon</b></td><td>200 – 1000</td><td>10 → 40 %</td><td>room light ≈ 405</td></tr>
+<tr><td><b>Night</b></td><td>below 200</td><td>40 → 100 % (100 % at ≤ 40)</td><td>dim ≈ 75, covered ≈ 30</td></tr>
+</tbody>
+</table>
+<p style="color:var(--mute);font-size:14px">Dead band ±100 around 1000 and ±40 around 200, with a 1 s debounce. The lamps fade over about 4 s. In real daylight the readings are much higher, so recalibrate the Day threshold there if needed.</p>
+
+<h2 style="margin-top:24px">Before you power on</h2>
+<ul>
+<li>Check the pin labels printed on the <b>front</b> of your OLED. Most of these boards are GND, VCC, SCL, SDA, but some swap GND and VCC. Swapping them can kill the display.</li>
+<li>Your wires are twisted onto the header pins. <b>Solder them or use a header and jumpers</b>: a loose I2C wire makes the screen freeze or stay blank.</li>
+<li>The OLED VCC goes to 3V3, as in the final setup.</li>
+<li>Keep the LDR facing away from the LEDs, or the lamps will "see" themselves and dim.</li>
+</ul>
+</section>
+</div>
+</main>
+</body>
+</html>
